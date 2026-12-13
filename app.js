@@ -286,7 +286,7 @@
     G.skaka = 0.4;
     nej();
     if (G.forsok >= 2) G.hint = true;
-    say('Oj, den finns kvar. Prova igen!', true);
+    say('Oj, den låg inte på bordet. Prova igen!', true);
   }
 
   function lagg(idx) {
@@ -797,7 +797,7 @@
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
 
-    var pw = Math.min(W - 32, 560), ph = Math.min(H * 0.60, 400);
+    var pw = Math.min(W - 32, 560), ph = Math.min(H * 0.64, 440);
     var px = W / 2 - pw / 2, py = H * 0.5 - ph / 2 - H * 0.02;
     rr(px + 6, py + 10, pw, ph, 30, 'rgba(30,46,40,0.22)');
     rr(px, py, pw, ph, 30, COL.cream);
@@ -805,10 +805,10 @@
 
     textFit('Minnesbordet', W / 2, py + ph * 0.17, pw - 40, Math.round(pw * 0.115), COL.ink, 800);
     textFit('Kotten dukar. En sak försvinner.', W / 2, py + ph * 0.31, pw - 60, Math.round(pw * 0.048), COL.muted, 700);
-    textFit('Vem ligger kvar på brickan?', W / 2, py + ph * 0.41, pw - 60, Math.round(pw * 0.048), COL.muted, 700);
+    textFit('Vilken sak fattas på bordet?', W / 2, py + ph * 0.41, pw - 60, Math.round(pw * 0.048), COL.muted, 700);
 
     // liten bild: bord med filt
-    var bx = W / 2, by = py + ph * 0.60, bw = pw * 0.56, bh = ph * 0.17;
+    var bx = W / 2, by = py + ph * 0.53, bw = pw * 0.56, bh = ph * 0.17;
     rr(bx - bw / 2, by - bh / 2, bw, bh, 10, COL.wood);
     rr(bx - bw / 2, by - bh / 2, bw, bh * 0.22, 8, COL.woodL);
     ctx.save();
@@ -818,8 +818,9 @@
     drawSak(G.saker[0] ? G.saker[0].typ : 'apple', bx + bw * 0.24, by, bh * 0.62, false);
 
     // BÖRJA-knapp
-    var r = clamp(Math.min(W, H) * 0.075, 38, 62);
-    var cy = py + ph - r - 26;
+    var r = clamp(Math.min(W, H) * 0.075, 38, 50);
+    /* knappen och BÖRJA-skylten ryms inne i rutan */
+    var cy = py + ph - r * 1.16 - 40;
     var pul = 1 + 0.035 * Math.sin(t * 6.2);
     ctx.save();
     ctx.globalAlpha = 0.18; circ(bx, cy, r * 1.32 * pul, COL.mint); ctx.restore();
